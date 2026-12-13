@@ -578,6 +578,27 @@
       "updatedAt": "2026-12-13T05:11:01.976Z",
       "closedAt": "2026-12-13T05:11:01.976Z",
       "extra": {}
+    },
+    {
+      "id": "vm-mhvtl",
+      "number": 24,
+      "kind": "bug",
+      "title": "VM の自動更新でカーネルが上がり、ライブラリの mhVTL のモジュールが読めなくなる",
+      "status": "backlog",
+      "parent": null,
+      "dependsOn": [],
+      "milestone": null,
+      "priority": "normal",
+      "labels": [],
+      "body": "## 何が起きたか\n共通イメージから作った VM では unattended-upgrades と apt-daily の timer が有効のままだった。そのため VM の中で新しいカーネル（6.12.113 → 6.12.115）が入り、次の起動でそちらが選ばれた。mhVTL のカーネルモジュールは、イメージを作ったときのカーネル向けにしか build されていない。そのためライブラリ VM で modprobe mhvtl が失敗し、FC の設定（fcsim-setup.service）が失敗した。サーバ VM もカーネルが替わり、試験で確かめた版と違うものになった。\n\n## 当座の手当て（冗長構成の VM の中だけ）\nGRUB_DEFAULT を 6.12.113 にし、unattended-upgrades・apt-daily・apt-daily-upgrade を止め、linux-image-amd64・linux-headers-amd64 を hold した。\n\n## 直すこと\n- lab/images/base/user-data（共通イメージを作る手順）で、自動更新を止め、カーネルを hold する。\n- 起動したカーネルに mhvtl.ko が無いときに、fcsim-setup.log に分かる言葉で出す（DKMS にするか、その場で build するかも検討）。\n- docs に、VM のカーネルを固定していることを書く。",
+      "doneWhen": "新しく作った共通イメージの VM で unattended-upgrades と apt の timer が無効、カーネルのパッケージが hold になっている。カーネルが替わったときには fcsim-setup.log に原因が出る。",
+      "resolution": null,
+      "refs": [],
+      "threads": [],
+      "createdAt": "2026-12-13T05:13:08.687Z",
+      "updatedAt": "2026-12-13T05:13:08.687Z",
+      "closedAt": null,
+      "extra": {}
     }
   ]
 }
