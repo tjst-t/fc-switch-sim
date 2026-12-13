@@ -557,6 +557,27 @@
       "updatedAt": "2026-10-28T02:38:54.153Z",
       "closedAt": null,
       "extra": {}
+    },
+    {
+      "id": "readme-lto-8-lto-10",
+      "number": 23,
+      "kind": "bug",
+      "title": "README の冗長構成の節のドライブの世代が古い（LTO-8 → LTO-10）",
+      "status": "backlog",
+      "parent": null,
+      "dependsOn": [],
+      "milestone": null,
+      "priority": "low",
+      "labels": [],
+      "body": "README の「冗長構成」の節に「ドライブ 1・2 は LTO-8、3・4 は LTO-6。テープは LTO-8 なので…」とあるが、mhVTL のパッチ 0002 でドライブ 1・2 とそのテープは LTO-10 になっている。いまの構成に合わせて書き直す。",
+      "doneWhen": "README の冗長構成の節が「ドライブ 1・2 は LTO-10、3・4 は LTO-6」と、LTO-10 のテープ（バーコード末尾 LA）の説明になっている",
+      "resolution": null,
+      "refs": [],
+      "threads": [],
+      "createdAt": "2026-12-13T05:07:37.461Z",
+      "updatedAt": "2026-12-13T05:07:37.461Z",
+      "closedAt": null,
+      "extra": {}
     }
   ]
 }
